@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Best Scientific Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: system-ui, sans-serif;
+}
+
+.calculator {
+    background: #020617;
+    padding: 20px;
+    border-radius: 20px;
+    width: 340px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6);
+}
+
+.display {
+    background: black;
+    color: #22c55e;
+    font-size: 28px;
+    text-align: right;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    height: 60px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.number { background: #1e293b; color: white; }
+.operator { background: #f97316; color: white; }
+.scientific { background: #334155; color: white; }
+.control { background: #dc2626; color: white; }
+.equals { background: #22c55e; color: black; grid-column: span 2; }
+
+.toggle {
+    background: #0ea5e9;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="grid">
+        <button class="toggle" onclick="toggleMode()">DEG</button>
+        <button class="scientific" onclick="func('sin')">sin</button>
+        <button class="scientific" onclick="func('cos')">cos</button>
+        <button class="scientific" onclick="func('tan')">tan</button>
+
+        <button class="scientific" onclick="func('log')">log</button>
+        <button class="scientific" onclick="func('ln')">ln</button>
+        <button class="scientific" onclick="sqrt()">√</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button class="number" onclick="append('7')">7</button>
+        <button class="number" onclick="append('8')">8</button>
+        <button class="number" onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button class="number" onclick="append('4')">4</button>
+        <button class="number" onclick="append('5')">5</button>
+        <button class="number" onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button class="number" onclick="append('1')">1</button>
+        <button class="number" onclick="append('2')">2</button>
+        <button class="number" onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button class="control" onclick="clearAll()">C</button>
+        <button class="number" onclick="append('0')">0</button>
+        <button class="number" onclick="append('.')">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let isDegree = true;
+
+function append(value) {
+    if (display.innerText === "0") display.innerText = "";
+    display.innerText += value;
+}
+
+function clearAll() {
+    display.innerText = "0";
+}
+
+function toggleMode() {
+    isDegree = !isDegree;
+    document.querySelector(".toggle").innerText = isDegree ? "DEG" : "RAD";
+}
+
+function toRadians(x) {
+    return isDegree ? x * Math.PI / 180 : x;
+}
+
+function func(type) {
+    let x = parseFloat(display.innerText);
+    let result;
+
+    switch(type) {
+        case "sin": result = Math.sin(toRadians(x)); break;
+        case "cos": result = Math.cos(toRadians(x)); break;
+        case "tan": result = Math.tan(toRadians(x)); break;
+        case "log": result = Math.log10(x); break;
+        case "ln": result = Math.log(x); break;
+    }
+    display.innerText = result;
+}
+
+function sqrt() {
+    display.innerText = Math.sqrt(parseFloat(display.innerText));
+}
+
+function calculate() {
+    try {
+        display.innerText = Function("return " + display.innerText)();
+    } catch {
+        display.innerText = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
